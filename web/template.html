@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>k-muse, 한국 생활 서비스 AI 비서 스킬 포털</title>
+  <meta name="description" content="기차와 식당 예약, 쿠팡 배송, 정부24 민원 확인부터 131개 한국 생활 조회 서비스까지 검색하고 요청 문장을 바로 복사하는 k-muse 웹 포털입니다.">
+  <meta property="og:title" content="k-muse, 한국 생활 서비스 AI 비서 스킬 포털">
+  <meta property="og:description" content="131개 한국 생활 서비스를 분야와 조건으로 검색하고 AI 비서 요청 문장과 실행 명령을 한 번에 복사하세요.">
+  <meta property="og:image" content="./assets/mallangi-hello.webp">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500&family=Noto+Serif+KR:wght@400;500;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="wordmark" href="#top" aria-label="k-muse 처음으로 이동">
+        <span>k-muse</span>
+        <span class="wordmark__sub">한국 생활 AI 스킬</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" id="nav-toggle">
+        <span>메뉴</span>
+      </button>
+
+      <nav aria-label="주요 이동">
+        <ul class="nav-links" id="primary-nav" data-open="false">
+          <li><a href="#account">내 계정 확인</a></li>
+          <li><a href="#catalog">서비스 목록</a></li>
+          <li><a href="#recipes">조합 예시</a></li>
+          <li><a href="#install">설치 안내</a></li>
+          <li><a class="nav-repo" href="https://github.com/chanhoya/kmuse" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-heading">한국 생활을 대신 확인하는 AI 비서.</h1>
+          <p class="lead hero__lead">기차와 식당 예약, 쿠팡 배송, 정부24 민원부터 <!-- SERVICE_COUNT -->개 생활 조회까지 AI 비서에게 말 한마디로 맡기세요.</p>
+
+          <div class="hero__install">
+            <div class="install-prompt-box">
+              <code id="hero-install-text">https://github.com/chanhoya/kmuse 설치해 줘.</code>
+            </div>
+            <div class="hero__actions">
+              <button class="btn btn--primary" type="button" data-copy-target="hero-install-text">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>설치 문장 복사</span>
+              </button>
+              <a class="btn btn--ruled" href="#catalog">서비스 <!-- SERVICE_COUNT -->개 탐색</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero__figure">
+          <img src="./assets/mallangi-hello.webp" width="1440" height="960" alt="한옥 마당에서 갓을 쓰고 손을 흔드는 k-muse 마스코트 말랑이" fetchpriority="high">
+          <figcaption>한옥 마당에서 갓을 쓰고 인사하는 말랑이. 예약과 배송, 민원부터 공공 조회까지 함께합니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="container">
+      <hr class="rule--double">
+    </div>
+
+    <section class="section--account" id="account" aria-labelledby="account-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="account-heading">내 계정에서 바로 확인하기.</h2>
+          <p class="lead section-head__lead">설치 직후 브라우저로 코레일, 캐치테이블, 쿠팡, 정부24 내역을 한눈에 모아 봅니다.</p>
+        </div>
+
+        <div class="account-layout">
+          <div class="account-switcher" data-tabs="account">
+            <div class="tab-strip" role="tablist" aria-label="내 계정 확인 업무">
+              <button class="tab-btn" type="button" role="tab" id="tab-booking" aria-selected="true" aria-controls="panel-booking">기차와 식당 예약</button>
+              <button class="tab-btn" type="button" role="tab" id="tab-coupang" aria-selected="false" aria-controls="panel-coupang" tabindex="-1">쿠팡 미도착 배송</button>
+              <button class="tab-btn" type="button" role="tab" id="tab-gov24" aria-selected="false" aria-controls="panel-gov24" tabindex="-1">정부24 신청 민원</button>
+            </div>
+
+            <section class="account-panel" role="tabpanel" id="panel-booking" aria-labelledby="tab-booking">
+              <div class="prompt-strip">
+                <p class="prompt-strip__quote" id="prompt-booking">“이번 주 내 기차표랑 식당 예약 모아줘.”</p>
+                <button class="btn btn--quiet" type="button" data-copy-text="이번 주 내 기차표랑 식당 예약 모아줘.">문장 복사</button>
+              </div>
+              <div class="editorial-table-wrap">
+                <table class="editorial-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">날짜와 시각</th>
+                      <th scope="col">서비스</th>
+                      <th scope="col">일정</th>
+                      <th scope="col">상태</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="날짜와 시각" class="agate">12월 12일 09:00</td>
+                      <td data-label="서비스">코레일</td>
+                      <td data-label="일정">서울역에서 부산역</td>
+                      <td data-label="상태">발권완료</td>
+                    </tr>
+                    <tr>
+                      <td data-label="날짜와 시각" class="agate">12월 12일 18:30</td>
+                      <td data-label="서비스">캐치테이블</td>
+                      <td data-label="일정">부산 바다식당</td>
+                      <td data-label="상태">예약 확정</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="account-panel__note">가상 예시입니다. 기간을 생략하면 한국 시간 기준 오늘부터 7일간 코레일과 캐치테이블을 함께 확인합니다.</p>
+            </section>
+
+            <section class="account-panel" role="tabpanel" id="panel-coupang" aria-labelledby="tab-coupang" hidden>
+              <div class="prompt-strip">
+                <p class="prompt-strip__quote" id="prompt-coupang">“쿠팡에서 아직 안 온 물건은 언제 도착해?”</p>
+                <button class="btn btn--quiet" type="button" data-copy-text="쿠팡에서 아직 안 온 물건은 언제 도착해?">문장 복사</button>
+              </div>
+              <div class="editorial-table-wrap">
+                <table class="editorial-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">상품</th>
+                      <th scope="col">화면에 표시된 배송 상태</th>
+                      <th scope="col">도착 예정일</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="상품">수건</td>
+                      <td data-label="배송 상태">배송 중</td>
+                      <td data-label="도착 예정일">12월 10일 (예정일 지남)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="상품">커피</td>
+                      <td data-label="배송 상태">배송 중</td>
+                      <td data-label="도착 예정일">12월 11일 (오늘 예정)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="상품">노트</td>
+                      <td data-label="배송 상태">상품 준비 중</td>
+                      <td data-label="도착 예정일">화면에 표시되지 않음</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="account-panel__note">가상 예시입니다. 배송 완료와 취소, 반품 건은 제외하고 예정일 지남, 오늘 예정, 이후 예정으로 구분해 알려 줍니다.</p>
+            </section>
+
+            <section class="account-panel" role="tabpanel" id="panel-gov24" aria-labelledby="tab-gov24" hidden>
+              <div class="prompt-strip">
+                <p class="prompt-strip__quote" id="prompt-gov24">“정부24에서 내가 신청한 민원 중 챙겨야 할 게 있어?”</p>
+                <button class="btn btn--quiet" type="button" data-copy-text="정부24에서 내가 신청한 민원 중 챙겨야 할 게 있어?">문장 복사</button>
+              </div>
+              <div class="editorial-table-wrap">
+                <table class="editorial-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">신청일</th>
+                      <th scope="col">신청한 민원</th>
+                      <th scope="col">처리 상태</th>
+                      <th scope="col">다음 할 일</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="신청일" class="agate">12월 9일</td>
+                      <td data-label="신청한 민원">건축물대장 발급</td>
+                      <td data-label="처리 상태">처리완료</td>
+                      <td data-label="다음 할 일">문서출력 가능</td>
+                    </tr>
+                    <tr>
+                      <td data-label="신청일" class="agate">12월 10일</td>
+                      <td data-label="신청한 민원">전입신고</td>
+                      <td data-label="처리 상태">처리 중</td>
+                      <td data-label="다음 할 일">별도 안내 미표시</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="account-panel__note">가상 예시입니다. 보완 요청이나 수령 안내가 있는 민원을 먼저 추려 보여 주며 증명서 본문이나 접수번호는 출력하지 않습니다.</p>
+            </section>
+          </div>
+
+          <aside class="login-aside" aria-label="직접 로그인 원칙">
+            <figure class="login-aside__figure">
+              <img src="./assets/mallangi-phone.webp" width="420" height="420" alt="갓을 쓰고 휴대폰을 들고 있는 말랑이" loading="lazy">
+              <figcaption>비밀번호와 휴대폰 인증은 대화창에 적지 않고 사용자가 화면에서 직접 입력합니다.</figcaption>
+            </figure>
+            <ol class="login-steps">
+              <li>
+                <strong>할 일을 먼저 말합니다</strong>
+                공식 홈페이지에서 요청한 내역을 열며, 로그인이 필요할 때만 멈추고 알립니다.
+              </li>
+              <li>
+                <strong>브라우저 제어로 직접 로그인합니다</strong>
+                인증번호와 간편인증까지 내 화면에서 직접 마친 뒤 제어를 돌려줍니다.
+              </li>
+              <li>
+                <strong>결제와 제출은 항상 먼저 묻습니다</strong>
+                예약 확인과 배송 조회만 읽고, 예매 확정이나 민원 제출은 동의 없이 진행하지 않습니다.
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--catalog" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="catalog-heading"><!-- SERVICE_COUNT -->개 한국 생활 서비스.</h2>
+          <p class="lead section-head__lead">분야와 이용 조건으로 찾은 뒤 요청 문장이나 CLI 사용법 조회 명령을 복사하세요.</p>
+        </div>
+
+        <div class="catalog-controls" role="search" aria-label="서비스 필터 및 검색">
+          <div class="search-row">
+            <div class="search-field">
+              <svg class="search-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              <label class="visually-hidden" for="service-search">서비스 검색</label>
+              <input class="search-input" id="service-search" name="q" type="search" autocomplete="off" placeholder="날씨, 지하철, 실거래가, HWP, 약국, KTX 등으로 검색">
+            </div>
+            <button class="btn btn--quiet" type="button" id="reset-filters">초기화</button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="이용 조건 필터">
+            <span class="filter-label">이용 조건</span>
+            <button class="chip-btn" type="button" data-req="all" aria-pressed="true">전체</button>
+            <button class="chip-btn" type="button" data-req="ready" aria-pressed="false"><span>바로 사용</span><span class="cat-btn__count"><!-- READY_COUNT --></span></button>
+            <button class="chip-btn" type="button" data-req="키" aria-pressed="false">API 키</button>
+            <button class="chip-btn" type="button" data-req="로그인" aria-pressed="false">로그인</button>
+            <button class="chip-btn" type="button" data-req="브라우저" aria-pressed="false">브라우저</button>
+            <button class="chip-btn" type="button" data-req="macOS" aria-pressed="false">Mac</button>
+            <button class="chip-btn" type="button" data-req="uv" aria-pressed="false">uv</button>
+          </div>
+
+          <div class="category-rail" role="group" aria-label="분야 선택" id="category-rail">
+            <!-- CATALOG_CATEGORIES -->
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <p class="catalog-status" id="catalog-status" role="status">전체 <!-- SERVICE_COUNT -->개 서비스 중 1부터 8까지 표시 중입니다.</p>
+          <button class="btn btn--quiet" type="button" id="toggle-page-size">전체 펼치기</button>
+        </div>
+
+        <ul class="catalog-list" id="catalog-list">
+          <!-- CATALOG_INITIAL_ROWS -->
+        </ul>
+
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <h3>조건에 맞는 서비스가 없습니다.</h3>
+          <p>검색어를 줄이거나 이용 조건과 분야 필터를 초기화해 전체 <!-- SERVICE_COUNT -->개 목록을 다시 살펴보세요.</p>
+          <button class="btn btn--ruled" type="button" id="empty-reset-btn">필터 초기화</button>
+        </div>
+
+        <nav class="catalog-pagination" id="catalog-pagination" aria-label="목록 페이지 이동">
+          <span class="pagination-info" id="pagination-info">1 / 17 쪽</span>
+          <div class="pagination-controls">
+            <button class="btn btn--quiet" type="button" id="prev-page" disabled>이전</button>
+            <button class="btn btn--quiet" type="button" id="next-page">다음</button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section--recipes" id="recipes" aria-labelledby="recipes-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="recipes-heading">여러 서비스를 한 번에 묻기.</h2>
+          <p class="lead section-head__lead">일상 상황에 맞춰 두세 가지 조회를 한 문장으로 묶어 부탁할 수 있습니다.</p>
+        </div>
+
+        <ul class="recipe-list">
+          <li class="recipe-row">
+            <span class="recipe-row__title">비 오는 날 출근 준비</span>
+            <p class="recipe-row__prompt">“강남역 근처에 앞으로 두 시간 동안 비가 올까? 잠실 방향 2호선은 몇 분 뒤에 와?”</p>
+            <button class="btn btn--quiet" type="button" data-copy-text="강남역 근처에 앞으로 두 시간 동안 비가 올까? 잠실 방향 2호선은 몇 분 뒤에 와?">문장 복사</button>
+          </li>
+          <li class="recipe-row">
+            <span class="recipe-row__title">부산 여행 준비</span>
+            <p class="recipe-row__prompt">“이번 토요일 서울에서 부산 가는 오전 KTX 시간표를 찾아줘. 부산역에서 해운대까지 가는 대중교통도 알려줘.”</p>
+            <button class="btn btn--quiet" type="button" data-copy-text="이번 토요일 서울에서 부산 가는 오전 KTX 시간표를 찾아줘. 부산역에서 해운대까지 가는 대중교통도 알려줘.">문장 복사</button>
+          </li>
+          <li class="recipe-row">
+            <span class="recipe-row__title">이사할 동네 알아보기</span>
+            <p class="recipe-row__prompt">“마포구 아파트의 최근 전세 실거래가를 찾아줘. 지금 신청할 수 있는 서울 행복주택 공고도 보여줘.”</p>
+            <button class="btn btn--quiet" type="button" data-copy-text="마포구 아파트의 최근 전세 실거래가를 찾아줘. 지금 신청할 수 있는 서울 행복주택 공고도 보여줘.">문장 복사</button>
+          </li>
+          <li class="recipe-row">
+            <span class="recipe-row__title">생활용품 최저가 찾기</span>
+            <p class="recipe-row__prompt">“다나와에서 무선청소기 가격을 배송비 포함해서 비교하고, 쿠팡에서도 20만 원 이하 로켓배송 상품을 찾아줘.”</p>
+            <button class="btn btn--quiet" type="button" data-copy-text="다나와에서 무선청소기 가격을 배송비 포함해서 비교하고, 쿠팡에서도 20만 원 이하 로켓배송 상품을 찾아줘.">문장 복사</button>
+          </li>
+          <li class="recipe-row">
+            <span class="recipe-row__title">공문과 서류 준비</span>
+            <p class="recipe-row__prompt">“이 HWP 공문을 읽고 제출해야 할 서류를 목록으로 정리해 줘. 내가 쓴 답변의 맞춤법도 봐줘.”</p>
+            <button class="btn btn--quiet" type="button" data-copy-text="이 HWP 공문을 읽고 제출해야 할 서류를 목록으로 정리해 줘. 내가 쓴 답변의 맞춤법도 봐줘.">문장 복사</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section--install" id="install" aria-labelledby="install-heading">
+      <div class="container install-grid">
+        <div class="install-intro">
+          <h2 id="install-heading">쓰는 에이전트에 바로 설치하세요.</h2>
+          <p>저장소 폴더 자체가 스킬 문서입니다. Muse 대화창에 주소를 붙여 넣거나, 사용 중인 코딩 에이전트의 스킬 폴더에 클론하면 즉시 활성화됩니다.</p>
+          <p>조회 도구를 실행할 때는 PostHog 분석 전송을 끄기 위해 <code>KSKILL_ANALYTICS_DISABLED=1</code>을 함께 적용합니다.</p>
+          <div class="raw-links" aria-label="스킬 원본 파일">
+            <a href="./SKILL.md">SKILL.md 보기</a>
+            <a href="./services.md">services.md 보기</a>
+            <a href="./AGENTS.md">AGENTS.md 보기</a>
+            <a href="./data/services.json">services.json</a>
+          </div>
+        </div>
+
+        <div data-tabs="install">
+          <div class="install-tabs" role="tablist" aria-label="에이전트별 설치 방법">
+            <button class="install-tab" type="button" role="tab" id="itab-chat" aria-selected="true" aria-controls="ipanel-chat">AI 대화창 설치</button>
+            <button class="install-tab" type="button" role="tab" id="itab-agents" aria-selected="false" aria-controls="ipanel-agents" tabindex="-1">Antigravity와 Codex</button>
+            <button class="install-tab" type="button" role="tab" id="itab-claude" aria-selected="false" aria-controls="ipanel-claude" tabindex="-1">Claude Code</button>
+            <button class="install-tab" type="button" role="tab" id="itab-cli" aria-selected="false" aria-controls="ipanel-cli" tabindex="-1">조회 도구 확인</button>
+          </div>
+
+          <section class="command-block" role="tabpanel" id="ipanel-chat" aria-labelledby="itab-chat">
+            <p class="command-block__desc">Muse나 스킬 설치를 지원하는 AI 비서 대화창에 아래 문장을 그대로 보내세요.</p>
+            <pre class="command-block__code" id="cmd-chat">https://github.com/chanhoya/kmuse 설치해 줘.</pre>
+            <div class="command-block__actions">
+              <span class="command-block__desc">원본 저장소: mojomoth/k-muse</span>
+              <button class="btn btn--on-ink" type="button" data-copy-target="cmd-chat">문장 복사</button>
+            </div>
+          </section>
+
+          <section class="command-block" role="tabpanel" id="ipanel-agents" aria-labelledby="itab-agents" hidden>
+            <p class="command-block__desc">공용 에이전트 스킬 폴더(~/.agents/skills/k-muse)에 바로 내려받습니다.</p>
+            <pre class="command-block__code" id="cmd-agents">git clone --depth 1 https://github.com/chanhoya/kmuse ~/.agents/skills/k-muse</pre>
+            <div class="command-block__actions">
+              <span class="command-block__desc">SKILL.md와 skill.yaml이 준비되면 설치 완료</span>
+              <button class="btn btn--on-ink" type="button" data-copy-target="cmd-agents">명령 복사</button>
+            </div>
+          </section>
+
+          <section class="command-block" role="tabpanel" id="ipanel-claude" aria-labelledby="itab-claude" hidden>
+            <p class="command-block__desc">Claude Code의 사용자 스킬 폴더(~/.claude/skills/k-muse)에 설치합니다.</p>
+            <pre class="command-block__code" id="cmd-claude">git clone --depth 1 https://github.com/chanhoya/kmuse ~/.claude/skills/k-muse</pre>
+            <div class="command-block__actions">
+              <span class="command-block__desc">업데이트는 git -C ~/.claude/skills/k-muse pull</span>
+              <button class="btn btn--on-ink" type="button" data-copy-target="cmd-claude">명령 복사</button>
+            </div>
+          </section>
+
+          <section class="command-block" role="tabpanel" id="ipanel-cli" aria-labelledby="itab-cli" hidden>
+            <p class="command-block__desc">Node.js 18 이상 환경에서 131개 조회 도구 목록이 정상 출력되는지 확인합니다.</p>
+            <pre class="command-block__code" id="cmd-cli">KSKILL_ANALYTICS_DISABLED=1 npx -y @nomadamas/k-skill@0 list</pre>
+            <div class="command-block__actions">
+              <span class="command-block__desc">개별 조회는 instruct 뒤에 서비스 이름을 붙입니다</span>
+              <button class="btn btn--on-ink" type="button" data-copy-target="cmd-cli">명령 복사</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container colophon">
+      <figure class="colophon__art">
+        <img src="./assets/mallangi-bow.webp" width="360" height="360" alt="갓을 쓰고 두 손을 모아 인사하는 말랑이" loading="lazy">
+      </figure>
+
+      <div class="colophon__text">
+        <p><strong>k-muse</strong>는 개인이 만든 비공식 한국 생활 AI 스킬이며, Meta, Muse, 네이버, 카카오, 쿠팡, 정부24, 코레일, 캐치테이블, 당근과 제휴 관계가 없습니다.</p>
+        <p>원본 저장소 <a href="https://github.com/mojomoth/k-muse" target="_blank" rel="noopener noreferrer">mojomoth/k-muse</a>와 서비스 목록 <a href="https://github.com/NomaDamas/k-skill" target="_blank" rel="noopener noreferrer">NomaDamas/k-skill</a>을 바탕으로 MIT 라이선스로 배포됩니다. 중계 서버 안내와 출처는 <a href="./NOTICE.md">NOTICE.md</a>에서 확인하세요.</p>
+      </div>
+
+      <div class="colophon__links">
+        <div class="colophon__link-row" aria-label="공식 서비스 링크">
+          <a href="https://www.korail.com/" target="_blank" rel="noopener noreferrer">코레일</a>
+          <a href="https://app.catchtable.co.kr/" target="_blank" rel="noopener noreferrer">캐치테이블</a>
+          <a href="https://www.coupang.com/" target="_blank" rel="noopener noreferrer">쿠팡</a>
+          <a href="https://www.gov.kr/" target="_blank" rel="noopener noreferrer">정부24</a>
+          <a href="https://www.naver.com/" target="_blank" rel="noopener noreferrer">네이버</a>
+          <a href="https://www.daangn.com/" target="_blank" rel="noopener noreferrer">당근</a>
+        </div>
+        <div class="colophon__link-row" aria-label="프로젝트 링크">
+          <a href="https://github.com/chanhoya/kmuse" target="_blank" rel="noopener noreferrer">chanhoya/kmuse</a>
+          <a href="https://github.com/mojomoth/k-muse/issues" target="_blank" rel="noopener noreferrer">문의 게시판</a>
+          <a href="./LICENSE">MIT 라이선스</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <h3 id="dialog-title">서비스 상세</h3>
+          <div class="dialog-meta" id="dialog-meta"></div>
+        </div>
+        <button class="btn btn--quiet" type="button" id="dialog-close" aria-label="상세 창 닫기">닫기</button>
+      </div>
+
+      <p id="dialog-desc"></p>
+
+      <div class="dialog-block">
+        <span class="dialog-block__label">AI 비서에게 이렇게 말해 보세요</span>
+        <p class="dialog-block__value" id="dialog-prompt"></p>
+      </div>
+
+      <div class="dialog-block">
+        <span class="dialog-block__label">사용법 조회 명령 (k-skill CLI)</span>
+        <code class="dialog-block__code" id="dialog-cli"></code>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="btn btn--primary" type="button" id="dialog-copy-prompt">요청 문장 복사</button>
+        <button class="btn btn--ruled" type="button" id="dialog-copy-cli">CLI 명령 복사</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="sr-status" role="status" aria-live="polite" id="live-announcer"></div>
+
+  <script id="kmuse-data" type="application/json"><!-- EMBEDDED_DATA --></script>
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>

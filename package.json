@@ -1,0 +1,14 @@
+{
+  "name": "kmuse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "k-muse 한국 생활 서비스 AI 비서 스킬 및 웹 포털",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
